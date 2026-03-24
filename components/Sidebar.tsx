@@ -1,11 +1,14 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import { createClient } from '@/lib/supabase/client';
 import { ViewId } from '@/lib/data';
 
 interface SidebarProps {
   view: ViewId;
   setView: (v: ViewId) => void;
   syncCount?: number;
+  userEmail?: string;
 }
 
 const NAV_SECTIONS = [
@@ -40,7 +43,19 @@ const NAV_SECTIONS = [
   },
 ];
 
-export default function Sidebar({ view, setView }: SidebarProps) {
+export default function Sidebar({ view, setView, userEmail }: SidebarProps) {
+  const router = useRouter();
+
+  async function signOut() {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.push('/');
+    router.refresh();
+  }
+
+  const displayName = userEmail ? userEmail.split('@')[0] : 'You';
+  const initials = displayName.slice(0, 2).toUpperCase();
+
   return (
     <aside className="sidebar">
       <div className="sb-top">
@@ -48,10 +63,10 @@ export default function Sidebar({ view, setView }: SidebarProps) {
           context<span>.me</span>
         </div>
         <div className="sb-user">
-          <div className="sb-avatar">CD</div>
+          <div className="sb-avatar">{initials}</div>
           <div>
-            <div className="sb-name">Chris DiMarco</div>
-            <div className="sb-plan">Pro · mcp.context.me/u/cdimarco</div>
+            <div className="sb-name">{displayName}</div>
+            <div className="sb-plan">{userEmail ?? 'context.me'}</div>
           </div>
         </div>
       </div>
@@ -86,6 +101,14 @@ export default function Sidebar({ view, setView }: SidebarProps) {
           <span className="pulse" />
           MCP endpoint live
         </div>
+        <button
+          onClick={signOut}
+          className="sb-item"
+          style={{ color: 'var(--ink-f)', fontSize: 12, marginTop: 2 }}
+        >
+          <span className="ic">↩</span>
+          Sign out
+        </button>
       </div>
     </aside>
   );

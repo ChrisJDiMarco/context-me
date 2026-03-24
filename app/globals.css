@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 :root {
   --cream: #faf8f4;
   --cream-d: #f2efe8;
@@ -19,9 +17,9 @@
   --violet: #7c5cbf;
   --blue: #3b7dd8;
   --rose: #d94f73;
-  --serif: 'Newsreader', Georgia, serif;
-  --sans: 'Outfit', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
+  --serif: var(--font-newsreader), Georgia, serif;
+  --sans: var(--font-outfit), system-ui, sans-serif;
+  --mono: var(--font-jetbrains), monospace;
   --sidebar: 220px;
 }
 

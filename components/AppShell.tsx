@@ -13,15 +13,20 @@ import AuditView from './views/AuditView';
 import SettingsView from './views/SettingsView';
 import { ViewId } from '@/lib/data';
 
-export default function AppShell() {
+interface AppShellProps {
+  userId?: string;
+  userEmail?: string;
+}
+
+export default function AppShell({ userId, userEmail }: AppShellProps) {
   const [view, setView] = useState<ViewId>('dashboard');
 
   return (
     <div className="app">
-      <Sidebar view={view} setView={setView} />
+      <Sidebar view={view} setView={setView} userEmail={userEmail} />
       <main className="main">
         <Topbar view={view} />
-        <div className="content">
+        <div className="content" style={{ paddingBottom: 64 }}>
           {view === 'dashboard'   && <Dashboard setView={setView} />}
           {view === 'identity'    && <IdentityView />}
           {view === 'context'     && <ContextView />}
